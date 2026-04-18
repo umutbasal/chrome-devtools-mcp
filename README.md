@@ -551,6 +551,10 @@ The Chrome DevTools MCP server supports the following configuration option:
   If specified, creates a temporary user-data-dir that is automatically cleaned up after the browser is closed. Defaults to false.
   - **Type:** boolean
 
+- **`--dangerouslyForkDefaultProfile`/ `--dangerously-fork-default-profile`**
+  EXPERIMENTAL (macOS only): Copies the full Chrome user-data root for the selected --channel into a temporary directory and launches Chrome against that copy. The copy is deleted on shutdown. May expose sensitive data to MCP clients.
+  - **Type:** boolean
+
 - **`--userDataDir`/ `--user-data-dir`**
   Path to the user data directory for Chrome. Default is $HOME/.cache/chrome-devtools-mcp/chrome-profile$CHANNEL_SUFFIX_IF_NON_STABLE
   - **Type:** string

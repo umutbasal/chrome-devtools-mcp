@@ -103,6 +103,18 @@ export const cliOptions = {
     description:
       'If specified, creates a temporary user-data-dir that is automatically cleaned up after the browser is closed. Defaults to false.',
   },
+  dangerouslyForkDefaultProfile: {
+    type: 'boolean',
+    description:
+      'EXPERIMENTAL (macOS only): Copies the full Chrome user-data root for the selected --channel into a temporary directory and launches Chrome against that copy. The copy is deleted on shutdown. May expose sensitive data to MCP clients.',
+    conflicts: [
+      'browserUrl',
+      'wsEndpoint',
+      'autoConnect',
+      'userDataDir',
+      'isolated',
+    ],
+  },
   userDataDir: {
     type: 'string',
     description:
