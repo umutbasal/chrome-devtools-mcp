@@ -48,7 +48,7 @@ export async function forkProfile(channel: Channel): Promise<{
     // If we only copied Default, we'd still need Local State for Chrome to behave correctly.
     // We'll use a specific rsync command to pull only what we want.
     execSync(
-      `rsync -a ${excludeArgs} --include "/Default/**" --include "/Local State" --exclude "*" "${sourceRoot}/" "${tempDir}/"`,
+      `rsync -a ${excludeArgs} --include "/Default/" --include "/Default/**" --include "/Local State" --exclude "*" "${sourceRoot}/" "${tempDir}/"`,
     );
   } catch (error) {
     fs.rmSync(tempDir, {recursive: true, force: true});

@@ -5,9 +5,10 @@
  */
 
 import assert from 'node:assert';
-import {describe, it} from 'node:test';
-import os from 'node:os';
 import fs from 'node:fs';
+import os from 'node:os';
+import {describe, it} from 'node:test';
+
 import { forkProfile } from '../src/profile-fork.js';
 
 describe('profile-fork', () => {
@@ -48,7 +49,7 @@ describe('profile-fork', () => {
 
     const originalExistsSync = fs.existsSync;
     (fs as any).existsSync = ((p: string) => {
-      if (typeof p === 'string' && p.includes('Library/Application Support/Google/Chrome')) return true;
+      if (typeof p === 'string' && p.includes('Library/Application Support/Google/Chrome')) {return true;}
       return false;
     }) as any;
 
