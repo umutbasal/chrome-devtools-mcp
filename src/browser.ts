@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 import {logger} from './logger.js';
+import {forkProfile} from './profile-fork.js';
 import type {
   Browser,
   ChromeReleaseChannel,
@@ -140,6 +141,7 @@ interface McpLaunchOptions {
   userDataDir?: string;
   headless: boolean;
   isolated: boolean;
+  dangerouslyForkDefaultProfile?: boolean;
   logFile?: fs.WriteStream;
   viewport?: {
     width: number;
@@ -177,8 +179,13 @@ export async function launch(options: McpLaunchOptions): Promise<Browser> {
       ? `chrome-profile-${channel}`
       : 'chrome-profile';
 
+  let forkCleanup: (() => Promise<void>) | undefined;
   let userDataDir = options.userDataDir;
-  if (!isolated && !userDataDir) {
+  if (options.dangerouslyForkDefaultProfile) {
+    const result = await forkProfile(channel ?? 'stable');
+    userDataDir = result.userDataDir;
+    forkCleanup = result.cleanup;
+  } else if (!isolated && !userDataDir) {
     userDataDir = path.join(
       os.homedir(),
       '.cache',
@@ -230,6 +237,9 @@ export async function launch(options: McpLaunchOptions): Promise<Browser> {
       handleDevToolsAsPage: true,
       enableExtensions: options.enableExtensions,
     });
+    if (forkCleanup) {
+      browser.on('disconnected', forkCleanup);
+    }
     if (options.logFile) {
       // FIXME: we are probably subscribing too late to catch startup logs. We
       // should expose the process earlier or expose the getRecentLogs() getter.

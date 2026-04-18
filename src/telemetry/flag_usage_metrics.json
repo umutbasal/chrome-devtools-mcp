@@ -95,6 +95,14 @@
     "flagType": "boolean"
   },
   {
+    "name": "dangerously_fork_default_profile",
+    "flagType": "boolean"
+  },
+  {
+    "name": "dangerously_fork_default_profile_present",
+    "flagType": "boolean"
+  },
+  {
     "name": "executable_path_present",
     "flagType": "boolean"
   },

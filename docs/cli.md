@@ -2,6 +2,21 @@
 
 The `chrome-devtools-mcp` package includes an **experimental** CLI interface that allows you to interact with the browser directly from your terminal. This is particularly useful for debugging or when you want an agent to generate scripts that automate browser actions.
 
+## Forked default profile (macOS, experimental)
+
+`--dangerously-fork-default-profile` is a **server** flag. Pass it to `start` (or
+to `chrome-devtools-mcp.js` when not using `--isolated`). It cannot be combined
+with `--isolated` or `new_page`.
+
+```sh
+chrome-devtools stop
+chrome-devtools start --dangerously-fork-default-profile --no-usage-statistics
+chrome-devtools new_page "https://chatgpt.com"
+```
+
+Tool commands such as `new_page` take the URL as a **positional** argument
+(`new_page "https://..."`), not `--url=`.
+
 ## Getting started
 
 Install the package globally to make the `chrome-devtools` command available:

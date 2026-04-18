@@ -92,6 +92,8 @@ export async function createMcpServer(
             executablePath: serverArgs.executablePath,
             channel: serverArgs.channel as Channel,
             isolated: serverArgs.isolated ?? false,
+            dangerouslyForkDefaultProfile:
+              serverArgs.dangerouslyForkDefaultProfile,
             userDataDir: serverArgs.userDataDir,
             logFile: options.logFile,
             viewport: serverArgs.viewport,
@@ -305,6 +307,13 @@ Avoid sharing sensitive or personal information that you do not want to share wi
       `
 Google collects usage statistics to improve Chrome DevTools MCP. To opt-out, run with --no-usage-statistics.
 For more details, visit: https://github.com/ChromeDevTools/chrome-devtools-mcp#usage-statistics`,
+    );
+  }
+
+  if (args.dangerouslyForkDefaultProfile) {
+    console.error(
+      `
+--dangerously-fork-default-profile is enabled. This mode copies the full browser profile into a temporary directory, may expose sensitive data to MCP clients, is experimental, and is currently macOS-only.`,
     );
   }
 };
